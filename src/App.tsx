@@ -164,6 +164,7 @@ function Scene({
   activeHintId,
   nearMissId,
   debugMode,
+  zoomed,
   onFind,
   onNearMiss,
 }: {
@@ -171,12 +172,15 @@ function Scene({
   activeHintId: ItemId | null;
   nearMissId: ItemId | null;
   debugMode: boolean;
+  zoomed: boolean;
   onFind: (id: ItemId) => void;
   onNearMiss: (event: MouseEvent<HTMLDivElement>) => void;
 }) {
   return (
     <div
-      className="relative overflow-hidden rounded-3xl border border-amber-900/40 shadow-[0_0_60px_rgba(0,0,0,.6)]"
+      className={`relative overflow-hidden rounded-3xl border border-amber-900/40 shadow-[0_0_60px_rgba(0,0,0,.6)] ${
+        zoomed ? "w-[200%] max-w-none" : "w-full"
+      }`}
       onClick={onNearMiss}
     >
       <img
@@ -449,6 +453,7 @@ export default function App() {
   const [activeHintId, setActiveHintId] = useState<ItemId | null>(null);
   const [nearMissId, setNearMissId] = useState<ItemId | null>(null);
   const [debugMode, setDebugMode] = useState(false);
+  const [sceneZoomed, setSceneZoomed] = useState(false);
   const [isGameOver, setIsGameOver] = useState(false);
 
   const foundSet = useMemo(() => new Set(foundIds), [foundIds]);
@@ -566,29 +571,47 @@ export default function App() {
 
         <main className="flex flex-col gap-6 xl:flex-row xl:items-start">
           <section className="w-full flex-1">
-            <div className="mb-3 flex items-center justify-between gap-3">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-amber-500/70">
                 🗺️ Scène du crime : bureau du détective
               </p>
-              <label className="flex cursor-pointer select-none items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-stone-400 transition hover:bg-white/10">
-                <input
-                  type="checkbox"
-                  checked={debugMode}
-                  onChange={(event) => setDebugMode(event.target.checked)}
-                  className="h-3.5 w-3.5 rounded accent-amber-500"
-                />
-                Mode calibrage
-              </label>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSceneZoomed((value) => !value)}
+                  aria-pressed={sceneZoomed}
+                  className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/20"
+                >
+                  {sceneZoomed ? "Réduire la scène" : "Agrandir la scène"}
+                </button>
+                <label className="flex cursor-pointer select-none items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-stone-400 transition hover:bg-white/10">
+                  <input
+                    type="checkbox"
+                    checked={debugMode}
+                    onChange={(event) => setDebugMode(event.target.checked)}
+                    className="h-3.5 w-3.5 rounded accent-amber-500"
+                  />
+                  Mode calibrage
+                </label>
+              </div>
             </div>
 
-            <Scene
-              foundIds={foundSet}
-              activeHintId={activeHintId}
-              nearMissId={nearMissId}
-              debugMode={debugMode}
-              onFind={handleFind}
-              onNearMiss={handleNearMiss}
-            />
+            <div className={sceneZoomed ? "max-h-[70vh] overflow-auto rounded-3xl" : ""}>
+              <Scene
+                foundIds={foundSet}
+                activeHintId={activeHintId}
+                nearMissId={nearMissId}
+                debugMode={debugMode}
+                zoomed={sceneZoomed}
+                onFind={handleFind}
+                onNearMiss={handleNearMiss}
+              />
+            </div>
+            {sceneZoomed && (
+              <p className="mt-2 text-center text-[11px] text-amber-200/70">
+                Faites glisser la scène pour explorer les bords.
+              </p>
+            )}
 
             <p className="mt-2 text-center text-[11px] text-stone-500">
               Coordonnées utilisées : pourcentages relatifs aux bords de l'image complète.

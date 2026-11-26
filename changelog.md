@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## 1.0.2 - 2026-11-26
+
+- Confort mobile : bouton « Agrandir la scène » (200 %, zone défilable) pour faciliter le repérage des dix objets sur petit écran.
+
 ## 1.0.0 - 2026-11-26
 
 - Import de la variante `hidden-object-game-development (2).zip`.
