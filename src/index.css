@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* ── Animations ── */
+@keyframes foundPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(52, 211, 153, 0.6);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(52, 211, 153, 0.9);
+    opacity: 0.85;
+  }
+}
+
+@keyframes hintPulse {
+  0% {
+    box-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+    transform: scale(1);
+  }
+  100% {
+    box-shadow: 0 0 30px rgba(251, 191, 36, 0.7);
+    transform: scale(1.04);
+  }
+}
+
+@keyframes nearMiss {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(251, 191, 36, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(251, 191, 36, 0.4);
+}
+
+/* ── Sélection ── */
+::selection {
+  background: rgba(251, 191, 36, 0.3);
+  color: #fef3c7;
+}
