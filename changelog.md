@@ -10,3 +10,7 @@
 - Titre et description de la page alignés sur le nom publié.
 - Tiret cadratin remplacé dans le libellé de la scène.
 - Licence AGPL-3.0-or-later et README de publication.
+
+## 1.0.1 - 2026-11-26
+
+- Langue de la page corrigée : `lang="fr"` au lieu de `lang="en"`, le contenu étant intégralement en français.
