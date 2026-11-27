@@ -412,9 +412,10 @@ function Header({
             L'Affaire du Bureau Parisien
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-stone-400">
-            La liste ci-contre ne contient que des objets réellement identifiables dans la scène générée.
+            La liste ci-contre ne contient que des objets visibles dans la scène dans la scène générée.
             Les zones utilisent des coordonnées en pourcentage de l'image complète.
           </p>
+          <p className="mt-2 text-[11px] text-stone-500">Jeu créé par Geoffroy Streit (Hylst) avec l'aide d'une IA.</p>
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -625,7 +626,7 @@ export default function App() {
                   <span className="text-2xl">🔍</span> Objets reconnus
                 </h2>
                 <p className="mt-1 text-xs text-stone-400">
-                  Liste limitée aux éléments réellement identifiables dans la scène bitmap.
+                  Liste limitée aux éléments visibles dans la scène dans la scène bitmap.
                 </p>
               </div>
 
