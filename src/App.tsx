@@ -664,6 +664,7 @@ export default function App() {
                   </button>
                   <button
                     type="button"
+                    aria-label="Rejouer l'enquête"
                     onClick={resetGame}
                     className="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-sm font-bold text-stone-100 transition hover:bg-white/15"
                   >
